@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roznama | Premium Digital Newspaper Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800;900&family=PT+Serif:wght@400;700&family=Merriweather:wght@300;400;700&family=Libre+Baskerville:wght@400;700&family=Cinzel:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-press">
+                <div class="press-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <h2 class="loading-title-en">Roznama</h2>
+                <h2 class="loading-title-ur" style="display:none">روزنامہ</h2>
+                <p class="loading-text-en">Loading your digital newspaper experience...</p>
+                <p class="loading-text-ur" style="display:none">آپ کا ڈیجیٹل اخبار لوڈ ہو رہا ہے...</p>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="newspaper-header" id="mainHeader">
+        <div class="header-top">
+            <div class="container">
+                <div class="weather-info">
+                    <i class="fas fa-sun"></i>
+                    <span class="weather-text-en">72°F • Sunny • News City • <span id="currentTime"></span></span>
+                    <span class="weather-text-ur" style="display:none">۷۲°F • دھوپ • نیوز سٹی • <span id="currentTimeUr"></span></span>
+                </div>
+                <div class="header-links">
+                    <!-- Language Switcher -->
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="en">English</button>
+                        <button class="lang-btn" data-lang="ur">اردو</button>
+                    </div>
+                    <a href="#" class="edition-link"><i class="fas fa-newspaper"></i> <span class="edition-text-en">Today's Edition</span><span class="edition-text-ur" style="display:none">آج کا ایڈیشن</span></a>
+                    <a href="#newsletter" class="newsletter-link"><i class="fas fa-envelope"></i> <span class="newsletter-text-en">Newsletter</span><span class="newsletter-text-ur" style="display:none">نیوز لیٹر</span></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="masthead">
+            <div class="container">
+                <div class="masthead-content">
+                    <div class="newspaper-brand">
+                        <div class="brand-icon">
+                            <div class="icon-circle">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                        </div>
+                        <div class="brand-text">
+                            <h1 class="newspaper-title-en">Roznama</h1>
+                            <h1 class="newspaper-title-ur" style="display:none">روزنامہ</h1>
+                            <p class="newspaper-tagline-en"></p>
+                            <p class="newspaper-tagline-ur" style="display:none"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="masthead-info">
+                        <div class="current-date">
+                            <div class="date-day" id="dateDay">Monday</div>
+                            <div class="date-full" id="dateFull">October 16, 2023</div>
+                        </div>
+                        <div class="edition-info">
+                            <span class="edition-label-en">Late City Edition</span>
+                            <span class="edition-label-ur" style="display:none">لیٹ سٹی ایڈیشن</span>
+                            <span class="edition-label">Late City Edition</span>
+                            <span class="price">Price: 50¢</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active" data-nav="home"><i class="fas fa-home"></i> <span class="nav-text-en">Front Page</span><span class="nav-text-ur" style="display:none">صفحہ اول</span></a></li>
+                    <li><a href="#daily-message" class="nav-link" data-nav="message"><i class="fas fa-quote-left"></i> <span class="nav-text-en">Daily Message</span><span class="nav-text-ur" style="display:none">روزانہ پیغام</span></a></li>
+                    <li><a href="#newspapers" class="nav-link" data-nav="newspapers"><i class="fas fa-newspaper"></i> <span class="nav-text-en">Newspapers</span><span class="nav-text-ur" style="display:none">اخبارات</span></a></li>
+                    <li><a href="#categories" class="nav-link" data-nav="categories"><i class="fas fa-th-large"></i> <span class="nav-text-en">Categories</span><span class="nav-text-ur" style="display:none">زمرہ جات</span></a></li>
+                    <li><a href="#featured" class="nav-link" data-nav="featured"><i class="fas fa-star"></i> <span class="nav-text-en">Featured</span><span class="nav-text-ur" style="display:none">نمایاں</span></a></li>
+                    <li><a href="#archive" class="nav-link" data-nav="archive"><i class="fas fa-archive"></i> <span class="nav-text-en">Archive</span><span class="nav-text-ur" style="display:none">محفوظات</span></a></li>
+                    <li><a href="#stats" class="nav-link" data-nav="stats"><i class="fas fa-chart-bar"></i> <span class="nav-text-en">Statistics</span><span class="nav-text-ur" style="display:none">اعداد و شمار</span></a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="nav-action-btn search-toggle" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="nav-action-btn theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search through 10,000+ newspapers...">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="close-search" id="closeSearch">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-suggestions" id="searchSuggestions">
+                <div class="suggestion-title-en">Popular Searches:</div>
+                <div class="suggestion-title-ur" style="display:none">مشہور تلاشیں:</div>
+                <div class="suggestion-tags">
+                    <span class="suggestion-tag" data-category="politics">Politics</span>
+                    <span class="suggestion-tag" data-category="business">Business</span>
+                    <span class="suggestion-tag" data-category="sports">Sports</span>
+                    <span class="suggestion-tag" data-category="technology">Technology</span>
+                    <span class="suggestion-tag" data-category="health">Health</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-headline">
+                        <span class="headline-badge"><i class="fas fa-bolt"></i> <span class="breaking-text-en">BREAKING NEWS</span><span class="breaking-text-ur" style="display:none">بریکنگ نیوز</span></span>
+                        <h2 class="headline-title-en">Digital Newspaper Archive Revolutionizes Access to History</h2>
+                        <h2 class="headline-title-ur" style="display:none">ڈیجیٹل اخبارات کا ذخیرہ تاریخ تک رسائی میں انقلاب لاتا ہے</h2>
+                        <p class="headline-subtitle-en">Over 10,000 historical newspapers now available online with advanced search capabilities</p>
+                        <p class="headline-subtitle-ur" style="display:none">۱۰,۰۰۰ سے زائد تاریخی اخبارات اب جدید تلاش کی صلاحیتوں کے ساتھ آن لائن دستیاب ہیں</p>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="newspaperCount">0</div>
+                            <div class="stat-label-en">Newspapers</div>
+                            <div class="stat-label-ur" style="display:none">اخبارات</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="categoryCount">24</div>
+                            <div class="stat-label-en">Categories</div>
+                            <div class="stat-label-ur" style="display:none">زمرہ جات</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="downloadCount">0</div>
+                            <div class="stat-label-en">Downloads</div>
+                            <div class="stat-label-ur" style="display:none">ڈاؤن لوڈز</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions">
+                        <a href="#newspapers" class="cta-btn primary-btn">
+                            <i class="fas fa-search"></i> <span class="explore-text-en">Explore Collection</span><span class="explore-text-ur" style="display:none">ذخیرہ دریافت کریں</span>
+                        </a>
+                        <a href="#featured" class="cta-btn secondary-btn">
+                            <i class="fas fa-star"></i> <span class="view-featured-text-en">View Featured</span><span class="view-featured-text-ur" style="display:none">نمایاں دیکھیں</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Message Section -->
+        <section class="daily-message-section" id="daily-message">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-quote-left"></i> <span class="inspiration-text-en">Today's Inspiration</span><span class="inspiration-text-ur" style="display:none">آج کی تحریک</span>
+                    </h2>
+                    <div class="section-subtitle-en">Daily Message from Roznama Editors</div>
+                    <div class="section-subtitle-ur" style="display:none">روزنامہ ایڈیٹرز کا روزانہ پیغام</div>
+                </div>
+                
+                <div class="message-container">
+                    <div class="message-card">
+                        <div class="message-label">
+                            <span class="label-text-en">BE MOTIVATED</span>
+                            <span class="label-text-ur" style="display:none">حوصلہ افزائی کریں</span>
+                            <div class="label-decoration">
+                                <div class="decoration-line"></div>
+                                <i class="fas fa-feather-alt"></i>
+                                <div class="decoration-line"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="message-quote">
+                            <div class="quote-text" id="quoteText">YOU CAN MAKE LIFE LOOK EASY</div>
+                            <div class="quote-author">
+                                <i class="fas fa-pen-nib"></i>
+                                Roznama
+                            </div>
+                        </div>
+                        
+                        <div class="message-actions">
+                            <button class="action-btn share-btn" id="shareQuote">
+                                <i class="fas fa-share-alt"></i> <span class="share-text-en">Share</span><span class="share-text-ur" style="display:none">شیئر کریں</span>
+                            </button>
+                            <button class="action-btn save-btn" id="saveQuote">
+                                <i class="fas fa-bookmark"></i> <span class="save-text-en">Save</span><span class="save-text-ur" style="display:none">محفوظ کریں</span>
+                            </button>
+                            <button class="action-btn next-btn" id="nextQuote">
+                                <i class="fas fa-forward"></i> <span class="next-text-en">Next</span><span class="next-text-ur" style="display:none">اگلا</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="message-info">
+                        <div class="info-card">
+                            <i class="fas fa-history"></i>
+                            <h4 class="daily-since-en">Daily Since 1875</h4>
+                            <h4 class="daily-since-ur" style="display:none">۱۸۷۵ سے روزانہ</h4>
+                            <p class="inspiring-text-en">Inspiring readers for over a century</p>
+                            <p class="inspiring-text-ur" style="display:none">ایک صدی سے زائد عرصے سے قارئین کی حوصلہ افزائی</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-users"></i>
+                            <h4 class="shared-text-en">Shared 2.4M Times</h4>
+                            <h4 class="shared-text-ur" style="display:none">۲.۴ ملین بار شیئر کیا گیا</h4>
+                            <p class="join-text-en">Join our community of readers</p>
+                            <p class="join-text-ur" style="display:none">ہماری قارئین کمیونٹی میں شامل ہوں</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Newspapers -->
+        <section class="featured-section" id="featured">
+            <div class="container">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h2 class="section-title">
+                            <i class="fas fa-star"></i> <span class="featured-text-en">Featured Newspapers</span><span class="featured-text-ur" style="display:none">نمایاں اخبارات</span>
+                        </h2>
+                        <div class="section-subtitle-en">Today's most popular editions</div>
+                        <div class="section-subtitle-ur" style="display:none">آج کے مقبول ترین ایڈیشن</div>
+                    </div>
+                    <div class="header-right">
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="newspapers-grid" id="newspapersGrid">
+                    <!-- Newspapers loaded by JavaScript -->
+                </div>
+                
+                <div class="section-footer">
+                    <a href="#newspapers" class="view-all-btn">
+                        <span class="view-all-text-en">View All Newspapers</span>
+                        <span class="view-all-text-ur" style="display:none">تمام اخبارات دیکھیں</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-folder-open"></i> <span class="browse-text-en">Browse Categories</span><span class="browse-text-ur" style="display:none">زمرہ جات براؤز کریں</span>
+                    </h2>
+                    <div class="section-subtitle-en">Explore newspapers by topic</div>
+                    <div class="section-subtitle-ur" style="display:none">موضوع کے لحاظ سے اخبارات دریافت کریں</div>
+                </div>
+                
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Categories loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Newspapers -->
+        <section class="recent-section" id="newspapers">
+            <div class="container">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h2 class="section-title">
+                            <i class="fas fa-clock"></i> <span class="recently-added-text-en">Recently Added</span><span class="recently-added-text-ur" style="display:none">حال ہی میں شامل کردہ</span>
+                        </h2>
+                        <div class="section-subtitle-en">Latest additions to our archive</div>
+                        <div class="section-subtitle-ur" style="display:none">ہمارے محفوظات میں تازہ ترین اضافہ</div>
+                    </div>
+                    <div class="header-right">
+                        <div class="filter-controls">
+                            <select class="filter-select" id="categoryFilter">
+                                <option value="all" class="all-cats-en">All Categories</option>
+                                <option value="all" class="all-cats-ur" style="display:none">تمام زمرہ جات</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="newspapers-list" id="newspapersList">
+                    <!-- Newspapers loaded by JavaScript -->
+                </div>
+                
+                <div class="load-more">
+                    <button class="load-more-btn" id="loadMore">
+                        <span class="load-more-text-en">Load More Newspapers</span>
+                        <span class="load-more-text-ur" style="display:none">مزید اخبارات لوڈ کریں</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section" id="stats">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-bar"></i> <span class="stats-text-en">Our Statistics</span><span class="stats-text-ur" style="display:none">ہمارے اعداد و شمار</span>
+                    </h2>
+                    <div class="section-subtitle-en">The impact of our digital archive</div>
+                    <div class="section-subtitle-ur" style="display:none">ہمارے ڈیجیٹل آرکائیو کا اثر</div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-count="0">0</div>
+                            <div class="stat-label-en">Newspapers</div>
+                            <div class="stat-label-ur" style="display:none">اخبارات</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-count="1248567">0</div>
+                            <div class="stat-label-en">Downloads</div>
+                            <div class="stat-label-ur" style="display:none">ڈاؤن لوڈز</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-count="89234">0</div>
+                            <div class="stat-label-en">Readers</div>
+                            <div class="stat-label-ur" style="display:none">قارئین</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" data-count="148">0</div>
+                            <div class="stat-label-en">Years of History</div>
+                            <div class="stat-label-ur" style="display:none">تاریخ کے سال</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section" id="newsletter">
+            <div class="container">
+                <div class="newsletter-card">
+                    <div class="newsletter-content">
+                        <h3><i class="fas fa-paper-plane"></i> <span class="stay-updated-en">Stay Updated</span><span class="stay-updated-ur" style="display:none">اپ ڈیٹ رہیں</span></h3>
+                        <p class="newsletter-desc-en">Subscribe to our daily newsletter and receive the top headlines directly in your inbox.</p>
+                        <p class="newsletter-desc-ur" style="display:none">ہمارے روزانہ نیوز لیٹر کو سبسکرائب کریں اور براہ راست اپنے ان باکس میں سرفہرست headlines حاصل کریں۔</p>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <div class="form-group">
+                                <input type="email" class="newsletter-email" placeholder="Your email address" required>
+                                <button type="submit" class="subscribe-btn">
+                                    <span class="subscribe-text-en">Subscribe</span>
+                                    <span class="subscribe-text-ur" style="display:none">سبسکرائب کریں</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" id="newsletterConsent" required>
+                                <label for="newsletterConsent" class="consent-text-en">I agree to receive daily updates</label>
+                                <label for="newsletterConsent" class="consent-text-ur" style="display:none">میں روزانہ اپ ڈیٹس وصول کرنے پر راضی ہوں</label>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="newsletter-image">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-newspaper"></i>
+                        <h3 class="footer-logo-en">Roznama</h3>
+                        <h3 class="footer-logo-ur" style="display:none">روزنامہ</h3>
+                    </div>
+                    <p class="footer-description-en">
+                        Established in 1875, bringing historical newspapers to the digital age with authenticity and innovation.
+                    </p>
+                    <p class="footer-description-ur" style="display:none">
+                        ۱۸۷۵ میں قائم کیا گیا، صداقت اور جدت کے ساتھ تاریخی اخبارات کو ڈیجیٹل دور میں لانا۔
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4 class="quick-links-en">Quick Links</h4>
+                        <h4 class="quick-links-ur" style="display:none">فوری روابط</h4>
+                        <ul>
+                            <li><a href="#home"><i class="fas fa-chevron-right"></i> <span class="home-link-en">Home</span><span class="home-link-ur" style="display:none">ہوم</span></a></li>
+                            <li><a href="#newspapers"><i class="fas fa-chevron-right"></i> <span class="newspapers-link-en">Newspapers</span><span class="newspapers-link-ur" style="display:none">اخبارات</span></a></li>
+                            <li><a href="#categories"><i class="fas fa-chevron-right"></i> <span class="categories-link-en">Categories</span><span class="categories-link-ur" style="display:none">زمرہ جات</span></a></li>
+                            <li><a href="#archive"><i class="fas fa-chevron-right"></i> <span class="archive-link-en">Archive</span><span class="archive-link-ur" style="display:none">محفوظات</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4 class="categories-footer-en">Categories</h4>
+                        <h4 class="categories-footer-ur" style="display:none">زمرہ جات</h4>
+                        <ul>
+                            <li><a href="#" data-category="Politics"><i class="fas fa-chevron-right"></i> <span class="politics-link-en">Politics</span><span class="politics-link-ur" style="display:none">سیاست</span></a></li>
+                            <li><a href="#" data-category="Business"><i class="fas fa-chevron-right"></i> <span class="business-link-en">Business</span><span class="business-link-ur" style="display:none">کاروبار</span></a></li>
+                            <li><a href="#" data-category="Sports"><i class="fas fa-chevron-right"></i> <span class="sports-link-en">Sports</span><span class="sports-link-ur" style="display:none">کھیل</span></a></li>
+                            <li><a href="#" data-category="Technology"><i class="fas fa-chevron-right"></i> <span class="technology-link-en">Technology</span><span class="technology-link-ur" style="display:none">ٹیکنالوجی</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4 class="support-en">Support</h4>
+                        <h4 class="support-ur" style="display:none">مدد</h4>
+                        <ul>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> <span class="help-en">Help Center</span><span class="help-ur" style="display:none">مدد مرکز</span></a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> <span class="faq-en">FAQ</span><span class="faq-ur" style="display:none">عمومی سوالات</span></a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> <span class="contact-en">Contact Us</span><span class="contact-ur" style="display:none">رابطہ کریں</span></a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> <span class="privacy-en">Privacy Policy</span><span class="privacy-ur" style="display:none">رازداری کی پالیسی</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright-en">
+                    &copy; 1875-2023 Roznama. All Rights Reserved.
+                </div>
+                <div class="copyright-ur" style="display:none">
+                    &copy; ۱۸۷۵-۲۰۲۳ روزنامہ۔ جملہ حقوق محفوظ ہیں۔
+                </div>
+                <div class="footer-extra">
+                    <span>ISSN 1234-5678</span>
+                    <span>Digital Edition v2.4</span>
+                    <span class="printed-en">Printed with pride since 1875</span>
+                    <span class="printed-ur" style="display:none">۱۸۷۵ سے فخر کے ساتھ طباعت شدہ</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Newspaper Modal -->
+    <div class="modal-overlay" id="newspaperModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Newspaper Title</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-preview" id="modalPreview">
+                    <!-- Preview content will be loaded here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn read-btn" id="readFullBtn">
+                        <i class="fas fa-book-open"></i> <span class="read-full-en">Read Full Edition</span><span class="read-full-ur" style="display:none">مکمل ایڈیشن پڑھیں</span>
+                    </button>
+                    <button class="modal-btn download-btn" id="downloadBtn">
+                        <i class="fas fa-download"></i> <span class="download-pdf-en">Download PDF</span><span class="download-pdf-ur" style="display:none">PDF ڈاؤن لوڈ کریں</span>
+                    </button>
+                    <button class="modal-btn favorite-btn" id="favoriteBtn">
+                        <i class="far fa-heart"></i> <span class="add-fav-en">Add to Favorites</span><span class="add-fav-ur" style="display:none">پسندیدہ میں شامل کریں</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
